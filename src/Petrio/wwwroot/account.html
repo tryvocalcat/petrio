@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>My comments · Petrio</title>
+  <link rel="stylesheet" href="/assets/admin.css">
+  <link rel="stylesheet" href="/assets/account.css">
+  <script src="/assets/icons.js" defer></script>
+  <script src="/assets/account.js" defer></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="wordmark" href="/">petrio<span>.</span></a>
+      <span class="section-label">My comments</span>
+      <div class="me" id="me" hidden>
+        <span id="me-name"></span>
+        <button type="button" class="btn ghost small" id="logout">Sign out</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main" aria-busy="true">
+    <p id="status" role="status" aria-live="polite" hidden></p>
+    <section class="gate" id="login" hidden aria-labelledby="login-title">
+      <div class="gate-card">
+        <span class="gate-icon icon" data-icon="message"></span>
+        <h1 id="login-title">Your conversations</h1>
+        <p class="muted">Sign in with the account you used to comment. GitHub, LinkedIn and Bluesky sign-in creates a public Petrio profile using your name and profile picture.</p>
+        <div class="providers">
+          <button type="button" class="provider" data-provider="mastodon"><span class="icon" data-icon="mastodon"></span>Mastodon</button>
+          <button type="button" class="provider" data-provider="github"><span class="icon" data-icon="github"></span>GitHub</button>
+          <button type="button" class="provider" data-provider="bluesky"><span class="icon" data-icon="bluesky"></span>Bluesky</button>
+          <button type="button" class="provider" data-provider="linkedin"><span class="icon" data-icon="linkedin"></span>LinkedIn</button>
+        </div>
+        <div class="handle" id="handle-form" hidden>
+          <label for="handle" id="handle-label"></label>
+          <div class="handle-row">
+            <input id="handle" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="250">
+            <button type="button" class="btn primary" id="handle-go">Continue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="comments" hidden aria-labelledby="comments-title">
+      <h1 id="comments-title">My comments</h1>
+      <p class="muted account-intro">Comments known to Petrio for this account, including those waiting for review.</p>
+      <div class="list" id="list"></div>
+      <button type="button" class="btn ghost wide" id="more" hidden>Load more</button>
+    </section>
+  </main>
+</body>
+</html>

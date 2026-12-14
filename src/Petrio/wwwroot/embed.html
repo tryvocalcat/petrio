@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Comments</title>
+  <link rel="stylesheet" href="/assets/embed.css">
+  <script src="/assets/icons.js" defer></script>
+  <script src="/assets/embed.js" defer></script>
+</head>
+<body>
+  <main class="petrio" aria-busy="true">
+    <div id="standalone" class="standalone-header" hidden>
+      <a href="/#posts">← All conversations</a>
+      <h1 id="article-title"></h1>
+      <a id="article-link" target="_blank" rel="noopener noreferrer">Read the article ↗</a>
+    </div>
+    <div id="original-post" class="original-post" hidden>
+      <strong>Original post</strong>
+      <p id="original-post-text"></p>
+      <small>Snapshot when this discussion was opened.</small>
+    </div>
+    <header class="top">
+      <h2 class="title">Comments <span class="count" id="count" hidden></span></h2>
+      <button type="button" class="like" id="like" aria-pressed="false" disabled>
+        <span class="icon" data-icon="heart"></span>
+        <span id="like-label">Like</span>
+        <span class="like-count" id="like-count"></span>
+      </button>
+    </header>
+
+    <form class="composer" id="composer" novalidate>
+      <div class="avatar me" id="me" aria-hidden="true"><span class="icon" data-icon="user"></span></div>
+      <div class="field">
+        <div class="reply-context" id="reply-context" hidden>
+          <span id="reply-label"></span>
+          <button type="button" class="link" id="reply-cancel">Cancel</button>
+        </div>
+        <label class="sr-only" for="comment">Reply to the original post</label>
+        <textarea id="comment" rows="1" maxlength="4000" placeholder="Reply to the original post…"></textarea>
+        <div class="composer-foot" id="foot" hidden>
+          <p class="hint" id="hint-line"><span class="icon small" data-icon="globe"></span>
+            <span>Public here and on Mastodon and other Fediverse apps.</span></p>
+          <button type="submit" class="btn primary" id="submit">Post</button>
+        </div>
+
+        <section class="signin" id="signin" hidden aria-labelledby="signin-title">
+          <div class="signin-head">
+            <h3 id="signin-title" tabindex="-1">Sign in to post</h3>
+            <button type="button" class="icon-btn" id="signin-close" aria-label="Close"><span class="icon" data-icon="x"></span></button>
+          </div>
+          <p class="muted">Mastodon comments and likes come from your account. With GitHub, LinkedIn or Bluesky, your name and profile picture appear on a public Petrio profile; actions aren't posted to those accounts.</p>
+          <div class="providers">
+            <button type="button" class="provider" data-provider="github"><span class="icon" data-icon="github"></span>GitHub</button>
+            <button type="button" class="provider" data-provider="linkedin"><span class="icon" data-icon="linkedin"></span>LinkedIn</button>
+            <button type="button" class="provider" data-provider="mastodon"><span class="icon" data-icon="mastodon"></span>Mastodon</button>
+            <button type="button" class="provider" data-provider="bluesky"><span class="icon" data-icon="bluesky"></span>Bluesky</button>
+          </div>
+          <div class="handle" id="handle-form" role="group" hidden>
+            <label for="handle" id="handle-label">Your Mastodon server</label>
+            <div class="handle-row">
+              <input id="handle" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="250">
+              <button type="button" class="btn primary" id="handle-go">Continue</button>
+            </div>
+          </div>
+          <p class="muted small">Your draft is saved while you sign in.</p>
+        </section>
+      </div>
+    </form>
+
+    <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+
+    <div class="skeleton" id="skeleton" aria-hidden="true">
+      <div class="skeleton-row"></div><div class="skeleton-row short"></div>
+    </div>
+    <button type="button" class="btn ghost wide" id="earlier-comments" hidden>Show earlier comments</button>
+    <ol class="comments" id="comments" aria-label="Comments"></ol>
+    <div class="empty" id="empty" hidden>
+      <span class="icon large" data-icon="message"></span>
+      <p><strong>No comments yet.</strong> Share a thought, a question, or a different take.</p>
+    </div>
+    <button type="button" class="btn ghost wide" id="more" hidden>Show more comments</button>
+
+    <footer class="bottom">
+      <p class="session" id="session" hidden>
+        Signed in as <strong id="session-name"></strong> <span class="via" id="session-via"></span>
+        · <a href="/account" target="_blank" rel="noopener noreferrer">My comments</a>
+        · <button type="button" class="link" id="logout">Sign out</button>
+      </p>
+      <details class="fediverse" id="fediverse">
+        <summary><span class="icon small" data-icon="mastodon"></span>Reply from Mastodon or another Fediverse app</summary>
+        <div class="fediverse-body">
+          <p id="fediverse-help">Paste this address into your app's search, open the post, and reply. Your reply shows up here after review.</p>
+          <div class="copy-field">
+            <input id="note" type="text" readonly aria-label="Conversation address">
+            <button type="button" class="btn ghost" id="copy"><span class="icon small" data-icon="copy"></span>Copy</button>
+          </div>
+          <button type="button" class="link" id="earlier">Check for new Fediverse replies</button>
+        </div>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>

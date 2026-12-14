@@ -1,0 +1,191 @@
+@baseUrl = http://127.0.0.1:8787
+@post = 53d0abb980d385898ae01df2b09aecdd
+# Copy these from the GET /api/session response and its discussion-session cookie.
+@csrf = paste-csrf-token
+@session = paste-session-cookie
+@comment = comment-id
+
+### Database file size (admin session)
+GET {{baseUrl}}/api/admin/database
+Cookie: discussion-session={{session}}
+
+### Download a consistent database snapshot (admin session and CSRF)
+POST {{baseUrl}}/api/admin/database/backup
+Cookie: discussion-session={{session}}
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+
+### Health
+GET {{baseUrl}}/health
+
+### Session (creates a guest session and returns the CSRF token)
+GET {{baseUrl}}/api/session
+
+### Conversation
+GET {{baseUrl}}/api/thread/{{post}}?offset=0
+
+### Replies to a top-level comment
+GET {{baseUrl}}/api/thread/{{post}}?parentId={{comment}}&offset=0
+
+### Locate a public comment within its conversation
+GET {{baseUrl}}/api/thread/{{post}}/comments/{{comment}}/location
+
+### Open a public comment (redirects to its article)
+GET {{baseUrl}}/comments/{{comment}}
+
+### Unknown comment (404)
+GET {{baseUrl}}/comments/missing
+
+### Conversation address for browsers (redirects to the article)
+GET {{baseUrl}}/posts/{{post}}
+Accept: text/html
+
+### Conversation address for Fediverse clients (redirects to the canonical note)
+GET {{baseUrl}}/posts/{{post}}
+Accept: application/activity+json
+
+### Unknown conversation address (404)
+GET {{baseUrl}}/posts/ffffffffffffffffffffffffffffffff
+
+### Public list of blog conversations
+GET {{baseUrl}}/api/posts
+
+### Open or create a public URL discussion (requires a signed-in session)
+POST {{baseUrl}}/api/discussions
+Content-Type: application/json
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+Cookie: discussion-session={{session}}
+
+{ "url": "https://example.com/article" }
+
+### Your comments (requires a signed-in session)
+GET {{baseUrl}}/api/me/comments?offset=0
+Cookie: discussion-session={{session}}
+
+### Refresh the post list (requires a moderator session)
+POST {{baseUrl}}/api/admin/posts/refresh
+Content-Type: application/json
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+Cookie: discussion-session={{session}}
+
+{}
+
+### Check one post for replies (requires a moderator session)
+POST {{baseUrl}}/api/admin/posts/{{post}}/sync
+Content-Type: application/json
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+Cookie: discussion-session={{session}}
+
+{}
+
+### Unknown article (404 problem details)
+GET {{baseUrl}}/api/thread/ffffffffffffffffffffffffffffffff
+
+### Post a comment (requires a signed-in session)
+POST {{baseUrl}}/api/thread/{{post}}/comments
+Content-Type: application/json
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+Cookie: discussion-session={{session}}
+
+{
+  "content": "Great article!",
+  "public": true,
+  "request": "3f0f6c1e-6e0b-4f7a-9d55-2a7f3c1d9b10"
+}
+
+### Reply to an approved top-level comment (requires a signed-in session)
+POST {{baseUrl}}/api/thread/{{post}}/comments
+Content-Type: application/json
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+Cookie: discussion-session={{session}}
+
+{
+  "content": "Thanks for sharing that!",
+  "public": true,
+  "request": "ab0f6c1e-6e0b-4f7a-9d55-2a7f3c1d9b10",
+  "parentId": "{{comment}}"
+}
+
+### Like
+POST {{baseUrl}}/api/thread/{{post}}/like
+Content-Type: application/json
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+Cookie: discussion-session={{session}}
+
+{ "liked": true }
+
+### Like or unlike a visible comment (requires a signed-in session)
+POST {{baseUrl}}/api/comments/{{comment}}/like
+Content-Type: application/json
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+Cookie: discussion-session={{session}}
+
+{ "liked": true }
+
+### Like an unknown comment (404 problem details)
+POST {{baseUrl}}/api/comments/missing/like
+Content-Type: application/json
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+Cookie: discussion-session={{session}}
+
+{ "liked": true }
+
+### Delete your comment (204)
+DELETE {{baseUrl}}/api/comments/comment-id
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+Cookie: discussion-session={{session}}
+
+### Load earlier Fediverse replies (204)
+POST {{baseUrl}}/api/thread/{{post}}/import
+Content-Type: application/json
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+Cookie: discussion-session={{session}}
+
+{}
+
+### Start Mastodon sign-in
+POST {{baseUrl}}/auth/mastodon/start
+Content-Type: application/json
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+Cookie: discussion-session={{session}}
+
+{ "thread": "{{post}}", "hint": "mastodon.social" }
+
+### Start sign-in for your account page
+POST {{baseUrl}}/auth/mastodon/start
+Content-Type: application/json
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+Cookie: discussion-session={{session}}
+
+{ "account": true, "hint": "mastodon.social" }
+
+### Sign out (204)
+POST {{baseUrl}}/api/logout
+Content-Type: application/json
+Origin: {{baseUrl}}
+X-CSRF-Token: {{csrf}}
+Cookie: discussion-session={{session}}
+
+{}
+
+### WebFinger for the blog actor
+GET {{baseUrl}}/.well-known/webfinger?resource=acct:blog@127.0.0.1:8787
+
+### Discussion root note
+GET {{baseUrl}}/ap/notes/thread-{{post}}
+Accept: application/activity+json
+
+### Public replies collection
+GET {{baseUrl}}/ap/replies/{{post}}

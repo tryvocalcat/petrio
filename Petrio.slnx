@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Petrio/Petrio.csproj" />
+    <Project Path="src/Petrio.Tests/Petrio.Tests.csproj" />
+  </Folder>
+</Solution>

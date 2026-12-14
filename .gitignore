@@ -1,0 +1,5 @@
+bin/
+obj/
+app_data/
+*.sqlite*
+appsettings.*.local.json

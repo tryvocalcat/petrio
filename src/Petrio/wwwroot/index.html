@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Petrio brings comments, likes and open social conversations to a static blog.">
+  <meta name="theme-color" content="#214d42">
+  <title>Petrio | Where conversations grow</title>
+  <link rel="stylesheet" href="/assets/landing.css">
+  <script src="/assets/posts.js" defer></script>
+  <script src="/assets/discuss-url.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="/" aria-label="Petrio home">petrio<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#posts">Conversations</a>
+      <a href="#how">How it works</a>
+      <a href="/account">My comments</a>
+      <a class="blog-link" href="https://maho.dev">Made for maho.dev <span aria-hidden="true">&nearr;</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> A small companion for the independent web</p>
+        <h1 id="headline">Good stories deserve <em>a conversation.</em></h1>
+        <p class="intro">Your blog stays static. Your readers don't have to.
+          Petrio makes room for comments, likes and different points of view,
+          right beside the words that started them.</p>
+        <div class="actions">
+          <a class="button" href="https://maho.dev">Explore the blog <span aria-hidden="true">&nearr;</span></a>
+          <a class="text-link" href="#how">Meet the companion <span aria-hidden="true">&darr;</span></a>
+        </div>
+        <p class="quiet">No new password. No surprise posts to your social accounts.</p>
+      </div>
+      <div class="conversation" aria-label="Illustrative conversation, not live comments">
+        <div class="card-top">
+          <span class="card-label">The space after the story</span>
+          <span class="example">Example</span>
+        </div>
+        <div class="story-preview">
+          <span class="story-icon" aria-hidden="true">Aa</span>
+          <div><p class="quiet">From a little corner of the web</p><h2>What if the web felt a little more human?</h2></div>
+        </div>
+        <div class="sample-comment">
+          <span class="avatar peach" aria-hidden="true">S</span>
+          <div><p class="person">Sofia <span>Signed in with GitHub</span></p>
+            <p>I came for the article. I stayed for the different perspectives.</p></div>
+        </div>
+        <div class="sample-comment">
+          <span class="avatar lavender" aria-hidden="true">J</span>
+          <div><p class="person">Jules <span>Replying from Mastodon</span></p>
+            <p>Reading from my own app. Still part of the same conversation.</p></div>
+        </div>
+        <div class="sample-comment">
+          <span class="avatar mint" aria-hidden="true">A</span>
+          <div><p class="person">Alex <span>Signed in with Bluesky</span></p>
+            <p>No new password? That's my kind of comment box.</p></div>
+        </div>
+        <p class="card-bottom"><span class="dot" aria-hidden="true"></span> Different accounts. Shared conversation.</p>
+      </div>
+    </section>
+    <section class="accounts wrap" aria-label="Supported sign-in providers">
+      <p>Bring an account you already use.</p>
+      <ul><li>GitHub</li><li>LinkedIn</li><li>Mastodon</li><li>Bluesky</li></ul>
+      <p class="quiet">Sign-in options depend on the site's configuration.</p>
+    </section>
+    <section class="post-section wrap" id="discuss" aria-labelledby="discuss-title">
+      <div class="section-heading">
+        <p class="eyebrow">A conversation for any page</p>
+        <h2 id="discuss-title">Discuss a URL.</h2>
+        <p>Paste a public HTTPS address. Petrio reuses its ActivityPub post when available, or publishes a new public discussion.</p>
+      </div>
+      <div class="post-finder">
+        <form id="url-form">
+          <label for="discussion-url">Page URL</label>
+          <div class="url-row">
+            <input id="discussion-url" type="url" required maxlength="2048" placeholder="https://example.com/article">
+            <button type="submit" class="button" id="url-submit">Discuss</button>
+          </div>
+        </form>
+        <p class="quiet">URLs and new discussions are public. New discussions are posted by <span id="global-account">Petrio's global actor</span>.</p>
+        <div id="url-signin" hidden>
+          <p>Sign in to open or start this discussion.</p>
+          <div class="url-providers">
+            <button type="button" data-url-provider="mastodon">Mastodon</button>
+            <button type="button" data-url-provider="github">GitHub</button>
+            <button type="button" data-url-provider="bluesky">Bluesky</button>
+            <button type="button" data-url-provider="linkedin">LinkedIn</button>
+          </div>
+          <div id="url-handle-form" hidden>
+            <label id="url-handle-label" for="url-handle"></label>
+            <div class="url-row">
+              <input id="url-handle" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="250">
+              <button class="button" id="url-handle-go" type="button">Continue</button>
+            </div>
+          </div>
+        </div>
+        <p id="url-status" class="post-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="post-section wrap" id="posts" aria-labelledby="posts-title">
+      <div class="section-heading">
+        <p class="eyebrow">From the blog</p>
+        <h2 id="posts-title">Find a conversation.</h2>
+        <p>Explore a post, read the discussion, or add your perspective.</p>
+      </div>
+      <div class="post-finder">
+        <label for="post-search">Search posts</label>
+        <input id="post-search" type="search" placeholder="Search post titles">
+        <p id="post-status" class="post-status" role="status" aria-live="polite">Loading conversations...</p>
+        <div id="post-list" class="post-list"></div>
+        <button id="post-more" class="post-more" type="button" hidden>Show more posts</button>
+      </div>
+    </section>
+    <section class="how wrap" id="how" aria-labelledby="how-title">
+      <div class="section-heading">
+        <p class="eyebrow">Less platform. More participation.</p>
+        <h2 id="how-title">A blog, with the door open.</h2>
+        <p>Keep the pages you love. Add a place for people to respond.</p>
+      </div>
+      <div class="features">
+        <article><span class="number" aria-hidden="true">01 /</span>
+          <h3>The blog stays yours.</h3>
+          <p>Articles remain static. A separate companion looks after the conversation,
+            without turning your publishing setup into a social network.</p></article>
+        <article><span class="number" aria-hidden="true">02 /</span>
+          <h3>Familiar accounts. Fewer hoops.</h3>
+          <p>Readers sign in with an account they already have.
+            Signing in verifies identity; it never silently posts to that account.</p></article>
+        <article><span class="number" aria-hidden="true">03 /</span>
+          <h3>Open, not overwhelming.</h3>
+          <p>People can join from the blog or reply from a Fediverse app.
+            The protocol details stay out of the way until someone wants them.</p></article>
+      </div>
+    </section>
+    <section class="care wrap" aria-labelledby="care-title">
+      <div><p class="eyebrow">A little clarity goes a long way</p>
+        <h2 id="care-title">Public conversations.<br>Thoughtful boundaries.</h2></div>
+      <div><p>Readers confirm before publishing a comment publicly.
+          Comments are reviewed by default. The blog keeps its own copy;
+          public replies can also reach connected social apps.</p>
+        <p class="quiet">Bluesky is a sign-in option, not a native Bluesky reply bridge.
+          Petrio doesn't automatically import replies made inside Bluesky.</p></div>
+    </section>
+    <section class="closing wrap" aria-labelledby="closing-title">
+      <p class="eyebrow">Starting small, on purpose</p>
+      <h2 id="closing-title">One blog.<br>Room for more voices.</h2>
+      <p>Petrio is currently being set up for maho.dev.<br>No site-owner signup. No extra dashboard to learn.</p>
+      <a class="button" href="https://maho.dev">Find something worth discussing <span aria-hidden="true">&nearr;</span></a>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <a class="wordmark" href="/">petrio<span>.</span></a>
+    <p>A petri dish for conversations. A little less platform.</p>
+    <a href="https://maho.dev">maho.dev <span aria-hidden="true">&nearr;</span></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Moderation · Petrio</title>
+  <link rel="stylesheet" href="/assets/admin.css">
+  <script src="/assets/icons.js" defer></script>
+  <script src="/assets/admin.js" defer></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="wordmark" href="/admin">petrio<span>.</span></a>
+      <span class="section-label">Moderation</span>
+      <div class="me" id="me" hidden>
+        <span class="avatar small" id="me-avatar" aria-hidden="true"></span>
+        <span id="me-name"></span>
+        <button type="button" class="btn ghost small" id="logout">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main" aria-busy="true">
+    <section class="gate" id="login" hidden aria-labelledby="login-title">
+      <div class="gate-card">
+        <span class="gate-icon icon" data-icon="sparkles"></span>
+        <h1 id="login-title">Welcome back</h1>
+        <p class="muted">Sign in with your moderator account to review comments. GitHub, LinkedIn and Bluesky sign-in creates a public Petrio profile using your name and profile picture.</p>
+        <div class="providers" id="providers">
+          <button type="button" class="provider" data-provider="mastodon"><span class="icon" data-icon="mastodon"></span>Mastodon</button>
+          <button type="button" class="provider" data-provider="github"><span class="icon" data-icon="github"></span>GitHub</button>
+          <button type="button" class="provider" data-provider="bluesky"><span class="icon" data-icon="bluesky"></span>Bluesky</button>
+          <button type="button" class="provider" data-provider="linkedin"><span class="icon" data-icon="linkedin"></span>LinkedIn</button>
+        </div>
+        <div class="handle" id="handle-form" hidden>
+          <label for="handle" id="handle-label">Your Mastodon server</label>
+          <div class="handle-row">
+            <input id="handle" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="250" placeholder="hachyderm.io">
+            <button type="button" class="btn primary" id="handle-go">Continue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gate" id="forbidden" hidden aria-labelledby="forbidden-title">
+      <div class="gate-card">
+        <span class="gate-icon icon warn" data-icon="alert"></span>
+        <h1 id="forbidden-title">This account can't moderate</h1>
+        <p class="muted">You're signed in as <strong id="forbidden-name"></strong>. Sign out and use a moderator account.</p>
+        <button type="button" class="btn primary" id="forbidden-logout">Sign out</button>
+      </div>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="stats">
+        <button type="button" class="stat highlight" data-go="pending">
+          <span class="stat-label"><span class="icon small" data-icon="inbox"></span>Waiting for review</span>
+          <span class="stat-value" id="stat-pending">–</span>
+        </button>
+        <button type="button" class="stat" data-go="visible">
+          <span class="stat-label"><span class="icon small" data-icon="message"></span>Published</span>
+          <span class="stat-value" id="stat-published">–</span>
+        </button>
+        <button type="button" class="stat" data-go="blocked">
+          <span class="stat-label"><span class="icon small" data-icon="ban"></span>Blocked</span>
+          <span class="stat-value" id="stat-blocked">–</span>
+        </button>
+        <div class="stat" id="stat-delivery">
+          <span class="stat-label"><span class="icon small" data-icon="send"></span>Fediverse delivery</span>
+          <span class="stat-value small" id="stat-delivery-value">–</span>
+        </div>
+      </div>
+
+      <section class="database-card" aria-labelledby="database-title">
+        <div>
+          <h2 id="database-title">Database</h2>
+          <p class="post-help">Main file: <strong id="database-size">Loading…</strong> (excludes temporary journal files)</p>
+          <p class="post-help">Backups contain private account data and signing keys. Store them securely.</p>
+        </div>
+        <button type="button" class="btn ghost small" id="database-backup">Download backup</button>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Comment lists">
+        <button type="button" role="tab" class="tab" data-tab="pending" aria-selected="true">Waiting <span class="badge" id="tab-pending"></span></button>
+        <button type="button" role="tab" class="tab" data-tab="visible" aria-selected="false">Published</button>
+        <button type="button" role="tab" class="tab" data-tab="posts" aria-selected="false">Posts</button>
+        <button type="button" role="tab" class="tab" data-tab="blocked" aria-selected="false">Blocked</button>
+      </nav>
+
+      <div id="post-tools" class="post-tools" hidden>
+        <label for="post-search">Find a post</label>
+        <input id="post-search" type="search" placeholder="Search post titles">
+        <div class="post-tool-actions">
+          <button type="button" class="btn ghost small" id="refresh-posts">Refresh post list</button>
+          <button type="button" class="btn primary small" id="sync-all">Check replies for all posts</button>
+        </div>
+        <p class="post-help">Checks run one at a time. Keep this page open until all checks finish.</p>
+        <p id="sync-progress" class="post-help" role="status" aria-live="polite"></p>
+      </div>
+      <div class="list" id="list" role="tabpanel" aria-live="polite"></div>
+      <button type="button" class="btn ghost wide" id="more" hidden>Load more</button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
